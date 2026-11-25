@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d0lhjuaoo21uy" path="res://casino_carnage.gd" id="1_v7e3r"]
 [ext_resource type="PackedScene" uid="uid://c3ogtv7fwm22g" path="res://player.tscn" id="1_ydjsm"]
 [ext_resource type="PackedScene" uid="uid://dm3wex3ku5nwe" path="res://trees/pine_tree.tscn" id="2_v7e3r"]
+[ext_resource type="Texture2D" uid="uid://x20faef7oj32" path="res://assests/art/floor_carpet.png" id="4_wf3ix"]
 
 [sub_resource type="Curve2D" id="Curve2D_wf3ix"]
 _data = {
@@ -31,14 +32,6 @@ offset_right = 583.0
 offset_bottom = 175.0
 theme_override_colors/font_color = Color(0.15686275, 1, 1, 1)
 text = "SPIN READY"
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=827255796]
-layer = -1
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=198828898]
-offset_top = 2.0
-offset_right = 1153.0
-offset_bottom = 649.0
 
 [node name="StaticBody2D" parent="." unique_id=1661611258 instance=ExtResource("2_v7e3r")]
 position = Vector2(208, 478)
@@ -109,6 +102,14 @@ grow_vertical = 2
 text = "GAME OVER
 "
 label_settings = SubResource("LabelSettings_t2dwb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1136114920]
+z_index = -10
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("4_wf3ix")
+region_enabled = true
+region_rect = Rect2(0, 0, 3200, 3200)
 
 [connection signal="health_depleted" from="Player" to="." method="_on_player_health_depleted"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

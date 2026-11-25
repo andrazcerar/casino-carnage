@@ -1,24 +1,25 @@
 [gd_scene format=3 uid="uid://dm3wex3ku5nwe"]
 
 [ext_resource type="Texture2D" uid="uid://b2sx1wpfqiqey" path="res://characters/ground_shadow.png" id="1_gltu7"]
-[ext_resource type="Texture2D" uid="uid://bl0c8ye4f6wso" path="res://trees/pine_tree.png" id="2_iuyp8"]
+[ext_resource type="Texture2D" uid="uid://ikohnhc3pmob" path="res://casino-carnage-new-art/slot_prop.png" id="2_gltu7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t2dwb"]
-radius = 17.0
-height = 38.0
+radius = 18.0
+height = 48.0
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=1661611258]
 
 [node name="GroundShadow" type="Sprite2D" parent="." unique_id=1402437960]
-modulate = Color(0.77684265, 0.92567205, 0.96709543, 1)
-position = Vector2(1.5, -8.5)
-scale = Vector2(0.87677336, -0.94538665)
+modulate = Color(0.2, 0.09600001, 0.1462667, 1)
+position = Vector2(3, -15)
+scale = Vector2(0.6904762, -1.0207702)
 texture = ExtResource("1_gltu7")
 
 [node name="PineTree" type="Sprite2D" parent="." unique_id=303327115]
-position = Vector2(1, -76)
-texture = ExtResource("2_iuyp8")
+position = Vector2(3, -50)
+scale = Vector2(4, 4)
+texture = ExtResource("2_gltu7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667319403]
-position = Vector2(3, -13)
+position = Vector2(3, -30)
 shape = SubResource("CapsuleShape2D_t2dwb")

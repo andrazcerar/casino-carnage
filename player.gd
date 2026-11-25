@@ -9,10 +9,15 @@ func _physics_process(delta):
 	move_and_slide()
 	
 	if velocity.length() > 0.0:
-		%HappyBoo.play_walk_animation()
+		%PlayerSprite.play("walk")
 	else:
-		%HappyBoo.play_idle_animation()
-	
+		%PlayerSprite.play("idle")
+
+	# look left when walking left
+	if direction.x != 0:
+		%PlayerSprite.flip_h = direction.x < 0
+		
+		
 	const DAMAGE_RATE = 5.0
 	var overlapping_mobs = %HurtBox.get_overlapping_bodies()
 	if overlapping_mobs.size() > 0:

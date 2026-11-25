@@ -6,16 +6,22 @@ var health = 3
 @onready var player = get_node("/root/Game/Player")
 
 func _ready():
-	%Slime.play_walk()
+	%EnemySprite.play("walk")
+	%EnemySprite.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(delta):
 	var direction = global_position.direction_to(player.global_position)
 	velocity = direction * 300.0
 	move_and_slide()
+	%EnemySprite.flip_h = direction.x < 0
+	
+func _on_animation_finished():
+	if %EnemySprite.animation == "hurt":
+		%EnemySprite.play("walk")
 
 func take_damage():
 	health -= 1
-	%Slime.play_hurt()
+	%EnemySprite.play("hurt")
 	
 	if health <= 0:
 		die()
@@ -24,7 +30,7 @@ func die():
 	# 1. Drop the coin
 	if coin_scene:
 		var coin = coin_scene.instantiate()
-		get_parent().add_child(coin)
+		get_parent().add_child.call_deferred(coin)
 		coin.global_position = global_position
 		
 		# Connect to the main script
