@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://8u6svpynk8tw"]
+
+[ext_resource type="Script" uid="uid://d0lhjuaoo21uy" path="res://casino_carnage.gd" id="1_v7e3r"]
+[ext_resource type="PackedScene" uid="uid://c3ogtv7fwm22g" path="res://player.tscn" id="1_ydjsm"]
+[ext_resource type="PackedScene" uid="uid://dm3wex3ku5nwe" path="res://trees/pine_tree.tscn" id="2_v7e3r"]
+
+[sub_resource type="Curve2D" id="Curve2D_wf3ix"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1320, -142, 0, 0, 0, 0, 1325, 893, 0, 0, 0, 0, -271, 866, 0, 0, 0, 0, -220, -149, 0, 0, 0, 0, 1320, -144)
+}
+point_count = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_t2dwb"]
+font_size = 56
+
+[node name="Game" type="Node2D" unique_id=1765535775]
+y_sort_enabled = true
+script = ExtResource("1_v7e3r")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=546409924]
+
+[node name="SpinMeter" type="ProgressBar" parent="CanvasLayer2" unique_id=1332986360]
+offset_right = 4.0
+offset_bottom = 27.0
+max_value = 2.0
+
+[node name="SpinReadyLabel" type="Label" parent="CanvasLayer2" unique_id=1244683456]
+offset_left = 491.0
+offset_top = 152.0
+offset_right = 583.0
+offset_bottom = 175.0
+theme_override_colors/font_color = Color(0.15686275, 1, 1, 1)
+text = "SPIN READY"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=827255796]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=198828898]
+offset_top = 2.0
+offset_right = 1153.0
+offset_bottom = 649.0
+
+[node name="StaticBody2D" parent="." unique_id=1661611258 instance=ExtResource("2_v7e3r")]
+position = Vector2(208, 478)
+
+[node name="StaticBody2D2" parent="." unique_id=864943624 instance=ExtResource("2_v7e3r")]
+position = Vector2(278, 209)
+
+[node name="StaticBody2D4" parent="." unique_id=1819264258 instance=ExtResource("2_v7e3r")]
+position = Vector2(832, 464)
+
+[node name="StaticBody2D3" parent="." unique_id=689797962 instance=ExtResource("2_v7e3r")]
+position = Vector2(768, 512)
+
+[node name="StaticBody2D5" parent="." unique_id=364387417 instance=ExtResource("2_v7e3r")]
+position = Vector2(863, 529)
+
+[node name="Player" parent="." unique_id=658066538 instance=ExtResource("1_ydjsm")]
+position = Vector2(533, 432)
+
+[node name="Path2D" type="Path2D" parent="Player" unique_id=1660634842]
+position = Vector2(-531, -432)
+curve = SubResource("Curve2D_wf3ix")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D" unique_id=294948148]
+unique_name_in_owner = true
+position = Vector2(780.2224, 883.7838)
+rotation = -3.124677
+progress = 1579.8691
+
+[node name="StaticBody2D6" parent="." unique_id=565329554 instance=ExtResource("2_v7e3r")]
+position = Vector2(808, 249)
+
+[node name="StaticBody2D7" parent="." unique_id=1966797189 instance=ExtResource("2_v7e3r")]
+position = Vector2(847, 288)
+
+[node name="StaticBody2D8" parent="." unique_id=1149461229 instance=ExtResource("2_v7e3r")]
+position = Vector2(773, 317)
+
+[node name="Timer" type="Timer" parent="." unique_id=1264860322]
+autostart = true
+
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=1138994776]
+unique_name_in_owner = true
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=1074689931]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6039216)
+
+[node name="Label" type="Label" parent="GameOver/ColorRect" unique_id=1265983326]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -161.0
+offset_top = -78.5
+offset_right = 161.0
+offset_bottom = 78.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "GAME OVER
+"
+label_settings = SubResource("LabelSettings_t2dwb")
+
+[connection signal="health_depleted" from="Player" to="." method="_on_player_health_depleted"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ck8o5lp5ugyi1"]
+
+[ext_resource type="Texture2D" uid="uid://b871au31syas3" path="res://assests/art/card.png" id="1_agdmm"]
+[ext_resource type="Script" uid="uid://c3e0823ooi5dq" path="res://slot_machine.gd" id="1_nmlme"]
+
+[node name="SlotMachine" type="Node2D" unique_id=715484168]
+script = ExtResource("1_nmlme")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1572669541]
+position = Vector2(194.83374, -3.2782555e-07)
+scale = Vector2(5.8333445, 5.25)
+texture = ExtResource("1_agdmm")
+offset = Vector2(-40, 0)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=690066498]
+position = Vector2(-1.7881393e-06, 4.7683716e-07)
+scale = Vector2(5.6666665, 5.25)
+texture = ExtResource("1_agdmm")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=819693067]
+position = Vector2(-193.83328, -9.536743e-07)
+scale = Vector2(5.833332, 5.25)
+texture = ExtResource("1_agdmm")
+offset = Vector2(40, 0)
+
+[node name="SpinTimer" type="Timer" parent="." unique_id=477006153]

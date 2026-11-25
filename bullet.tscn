@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d3pp0ya5les3k"]
+
+[ext_resource type="Script" uid="uid://1k6pxygbaqmr" path="res://bullet.gd" id="1_v8qja"]
+[ext_resource type="Texture2D" uid="uid://72vvreu5sf4x" path="res://pistol/projectile.png" id="2_t4vbm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t2dwb"]
+radius = 16.03122
+
+[node name="bullet" type="Area2D" unique_id=627874173]
+top_level = true
+rotation = 0.16769254
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_v8qja")
+
+[node name="Projectile" type="Sprite2D" parent="." unique_id=1685294006]
+position = Vector2(-11, -1)
+texture = ExtResource("2_t4vbm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=487008909]
+shape = SubResource("CircleShape2D_t2dwb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
