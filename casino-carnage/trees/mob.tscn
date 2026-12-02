@@ -44,7 +44,7 @@ animations = [{
 
 [node name="Mob" type="CharacterBody2D" unique_id=882356980]
 collision_layer = 2
-collision_mask = 3
+collision_mask = 19
 script = ExtResource("1_ewcby")
 coin_scene = ExtResource("2_8dtpn")
 

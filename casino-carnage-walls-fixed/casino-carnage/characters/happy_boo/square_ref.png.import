@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pooy30trtnyj"
-path="res://.godot/imported/2D_TopDown_Tileset_Casino_640x512.png-3b6026b2cb855add56de765f8c7ef3c2.ctex"
+uid="uid://8hqud0ave3b6"
+path="res://.godot/imported/square_ref.png-ad4b2771e34de0b9a0fbda7055a9fe1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assests/2D Top Down Pixel Art Tileset Casino/2D_TopDown_Tileset_Casino_640x512.png"
-dest_files=["res://.godot/imported/2D_TopDown_Tileset_Casino_640x512.png-3b6026b2cb855add56de765f8c7ef3c2.ctex"]
+source_file="res://characters/happy_boo/square_ref.png"
+dest_files=["res://.godot/imported/square_ref.png-ad4b2771e34de0b9a0fbda7055a9fe1c.ctex"]
 
 [params]
 
