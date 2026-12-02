@@ -39,8 +39,48 @@ func _unhandled_input(event):
 		$Player.add_child(active_slot_machine)
 		active_slot_machine.position = Vector2(0, -190)   # above the player's head
 
+		# NEW: listen to the slot machine - when it announces the result, run _on_spin_finished
+		active_slot_machine.spin_finished.connect(_on_spin_finished)
+
 		# Start it!
 		active_slot_machine.start_spin()
+
+# NEW: the buffs and debuffs
+# symbol = "cherry", "bell", "seven" or "skull"  (or "" if no match)
+# count  = how many reels showed it: 1, 2 or 3
+func _on_spin_finished(symbol, count):
+	if count < 2:
+		return   # all 3 different = nothing happens
+
+	if symbol == "cherry":
+		# HEAL: 3 cherries = +40 HP, 2 cherries = +15 HP
+		if count == 3:
+			$Player.heal(40)
+		else:
+			$Player.heal(15)
+
+	elif symbol == "bell":
+		# FREEZE every enemy: 3 bells = 4 seconds, 2 bells = 1.5 seconds
+		for mob in get_tree().get_nodes_in_group("mobs"):
+			if count == 3:
+				mob.stun(4.0)
+			else:
+				mob.stun(1.5)
+
+	elif symbol == "seven":
+		# 3 sevens = JACKPOT: every enemy dies (and drops a coin!)
+		# 2 sevens = only enemies closer than 400 pixels die
+		for mob in get_tree().get_nodes_in_group("mobs"):
+			var distance = mob.global_position.distance_to($Player.global_position)
+			if count == 3 or distance < 400:
+				mob.die()
+
+	elif symbol == "skull":
+		# BUST: you get slowed. 3 skulls = 5 seconds, 2 skulls = 2.5 seconds
+		if count == 3:
+			$Player.slow_down(5.0)
+		else:
+			$Player.slow_down(2.5)
 
 func _on_player_health_depleted() -> void:
 	%GameOver.visible = true

@@ -38,3 +38,11 @@ z_index = -1
 texture = ExtResource("3_i6cki")
 
 [node name="SpinTimer" type="Timer" parent="." unique_id=477006153]
+
+[node name="ResultLabel" type="Label" parent="." unique_id=1044100076]
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 30.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
