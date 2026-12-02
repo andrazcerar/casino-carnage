@@ -122,3 +122,18 @@ sprite_frames = SubResource("SpriteFrames_t2dwb")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.49464324
+
+[node name="SpinMeter" type="ProgressBar" parent="." unique_id=526813023]
+offset_left = -56.0
+offset_top = -80.0
+offset_right = 56.0
+offset_bottom = -53.0
+max_value = 10.0
+
+[node name="SpinReadyLabel" type="Label" parent="." unique_id=1211933701]
+offset_left = -45.0
+offset_top = -111.0
+offset_right = 48.0
+offset_bottom = -88.0
+theme_override_colors/font_color = Color(0.15686275, 1, 1, 1)
+text = "SPIN READY"

@@ -1,9 +1,12 @@
 extends Node2D
 
+var time_survived = 0.0   # NEW: seconds since the game started
 var slot_machine_scene = preload("res://slot_machine.tscn")
 var active_slot_machine = null
-@onready var spin_meter: ProgressBar = $CanvasLayer2/SpinMeter
-@onready var spin_ready_label: Label = $CanvasLayer2/SpinReadyLabel
+var chips = 0       
+@onready var chips_label: Label = $HUD/ChipsLabel   
+@onready var spin_meter: ProgressBar = $Player/SpinMeter
+@onready var spin_ready_label: Label = $Player/SpinReadyLabel
 @onready var path_follow = $Player/Path2D/PathFollow2D   # the spawn path around the screen
 
 func _ready() -> void:
@@ -16,12 +19,22 @@ func spawn_mob():
 	new_mob.global_position = path_follow.global_position
 	add_child(new_mob)
 
+
+func _process(delta):
+	time_survived += delta
+
 func _on_timer_timeout() -> void:
 	spawn_mob()
-
+	$Timer.wait_time = max(1.0 - time_survived * 0.005, 0.2)
 func _on_coin_collected() -> void:
+	chips += 1
+	chips_label.text = "CHIPS: " + str(chips)
+
 	if spin_meter.value < spin_meter.max_value:
 		spin_meter.value += 1
+
+	if spin_meter.value >= spin_meter.max_value:
+		spin_ready_label.visible = true
 
 	if spin_meter.value >= spin_meter.max_value:
 		spin_ready_label.visible = true

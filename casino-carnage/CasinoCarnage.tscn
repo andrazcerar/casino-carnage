@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d0lhjuaoo21uy" path="res://casino_carnage.gd" id="1_v7e3r"]
 [ext_resource type="PackedScene" uid="uid://c3ogtv7fwm22g" path="res://player.tscn" id="1_ydjsm"]
 [ext_resource type="PackedScene" uid="uid://dm3wex3ku5nwe" path="res://trees/pine_tree.tscn" id="2_v7e3r"]
+[ext_resource type="Script" uid="uid://drh5xagbbi6o2" path="res://game_over.gd" id="4_0qlm8"]
 [ext_resource type="Texture2D" uid="uid://x20faef7oj32" path="res://assests/floor_carpet.png" id="4_wf3ix"]
 
 [sub_resource type="Curve2D" id="Curve2D_wf3ix"]
@@ -12,27 +13,22 @@ _data = {
 point_count = 5
 
 [sub_resource type="LabelSettings" id="LabelSettings_t2dwb"]
-font_size = 56
 
 [node name="Game" type="Node2D" unique_id=1765535775]
 y_sort_enabled = true
 script = ExtResource("1_v7e3r")
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=546409924]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1871201361]
 
-[node name="SpinMeter" type="ProgressBar" parent="CanvasLayer2" unique_id=1332986360]
-offset_left = -102.0
-offset_right = 4.0
-offset_bottom = 35.0
-max_value = 2.0
-
-[node name="SpinReadyLabel" type="Label" parent="CanvasLayer2" unique_id=1244683456]
-offset_left = 491.0
-offset_top = 152.0
-offset_right = 583.0
-offset_bottom = 175.0
-theme_override_colors/font_color = Color(0.15686275, 1, 1, 1)
-text = "SPIN READY"
+[node name="ChipsLabel" type="Label" parent="HUD" unique_id=991261680]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 84.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "CHIPS: 0"
 
 [node name="StaticBody2D" parent="." unique_id=1661611258 instance=ExtResource("2_v7e3r")]
 position = Vector2(208, 478)
@@ -76,7 +72,9 @@ autostart = true
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1138994776]
 unique_name_in_owner = true
+process_mode = 3
 visible = false
+script = ExtResource("4_0qlm8")
 
 [node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=1074689931]
 anchors_preset = 15
@@ -100,9 +98,31 @@ offset_right = 161.0
 offset_bottom = 78.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "GAME OVER
+text = "	 GAME OVER
+Press R to try again
 "
 label_settings = SubResource("LabelSettings_t2dwb")
+
+[node name="Label2" type="Label" parent="GameOver/ColorRect" unique_id=141414824]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1000.0
+offset_top = -477.0
+offset_right = 1000.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 5
+text = "  			Credits:
+Made with Godot Engine
+Smoke effect and shadows: GDQuest (CC BY-NC-SA 4.0)
+Pixel art: made with ChatGPT"
+label_settings = SubResource("LabelSettings_t2dwb")
+horizontal_alignment = 1
+vertical_alignment = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1136114920]
 z_index = -10
