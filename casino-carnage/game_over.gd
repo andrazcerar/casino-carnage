@@ -1,7 +1,20 @@
 extends CanvasLayer
 # Used by BOTH the GameOver and the Victory screen (same layout, same script).
 # This node has Process Mode = Always, so it still works while the game is paused.
+func _ready():
+	# tap buttons for phones (do the same as R and Esc)
+	$ColorRect/VBox/AgainButton.pressed.connect(_play_again)
+	$ColorRect/VBox/MenuButton.pressed.connect(_to_menu)
 
+func _play_again():
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	get_tree().reload_current_scene()
+
+func _to_menu():
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	get_tree().change_scene_to_file("res://main_menu.tscn")
 # NEW: the main game calls this when the run ends
 func show_screen(chips, win_chips, seconds):
 	Engine.time_scale = 1.0   # in case the run ended during a slot spin (slow motion)

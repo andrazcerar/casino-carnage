@@ -25,7 +25,8 @@ func _ready():
 
 func _process(delta):
 	time += delta
-
+	$Title.pivot_offset = $Title.size / 2
+	$Title.scale = Vector2.ONE * (1.0 + sin(time * 3.0) * 0.03)   # breathes between 97% and 103%
 	# THE CHASE: player moves along the path, the enemy follows 150 pixels behind
 	%PlayerFollow.progress += 250 * delta
 	%EnemyFollow.progress = %PlayerFollow.progress - 150

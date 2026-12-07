@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://ddaejpit58kb7" path="res://assests/casino_tileset.tres" id="2_7vrkn"]
 [ext_resource type="Texture2D" uid="uid://cmy0u0qe2kh70" path="res://assests/player_walk.png" id="3_fu7sn"]
 [ext_resource type="Texture2D" uid="uid://ldtjb46jr4hq" path="res://assests/enemy_walk.png" id="4_jix8l"]
+[ext_resource type="Texture2D" uid="uid://hethysws50ig" path="res://assests/logo.png" id="5_glbon"]
 
 [sub_resource type="Curve2D" id="Curve2D_7vrkn"]
 _data = {
@@ -69,12 +70,6 @@ animations = [{
 "speed": 6.0
 }]
 
-[sub_resource type="LabelSettings" id="LabelSettings_m2va7"]
-font_size = 64
-font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
-outline_size = 12
-outline_color = Color(0, 0, 0, 1)
-
 [sub_resource type="LabelSettings" id="LabelSettings_oxha2"]
 font_size = 32
 font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
@@ -137,18 +132,20 @@ rotation = 0.06981317
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_m2va7")
 
-[node name="Title" type="Label" parent="." unique_id=1564109446]
+[node name="Title" type="TextureRect" parent="." unique_id=1972582123]
+custom_minimum_size = Vector2(512, 256)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -69.5
-offset_right = 69.5
-offset_bottom = 23.0
+offset_left = -236.0
+offset_top = 20.0
+offset_right = 276.0
+offset_bottom = 276.0
 grow_horizontal = 2
-text = "CASINO CARNAGE"
-label_settings = SubResource("LabelSettings_m2va7")
-horizontal_alignment = 1
+texture = ExtResource("5_glbon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Buttons" type="VBoxContainer" parent="." unique_id=1650051780]
 layout_mode = 1
@@ -157,10 +154,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -125.0
+offset_top = -24.0
+offset_right = 125.0
+offset_bottom = 196.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
@@ -227,6 +224,7 @@ theme_override_constants/separation = 20
 
 [node name="CREDITS" type="Label" parent="CreditsPanel/VBoxContainer" unique_id=1639516167]
 layout_mode = 2
+text = "CREDITS"
 label_settings = SubResource("LabelSettings_t2dwb")
 horizontal_alignment = 1
 

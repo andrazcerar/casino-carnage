@@ -5,6 +5,8 @@
 [ext_resource type="TileSet" uid="uid://ddaejpit58kb7" path="res://assests/casino_tileset.tres" id="2_0qlm8"]
 [ext_resource type="PackedScene" uid="uid://dm3wex3ku5nwe" path="res://trees/pine_tree.tscn" id="2_v7e3r"]
 [ext_resource type="Script" uid="uid://drh5xagbbi6o2" path="res://game_over.gd" id="4_0qlm8"]
+[ext_resource type="Script" uid="uid://dq6k6uk2w43ru" path="res://joystick.gd" id="6_wke2s"]
+[ext_resource type="Texture2D" uid="uid://dcn2ploin11kh" path="res://assests/symbol_seven.png" id="7_qobcl"]
 
 [sub_resource type="Curve2D" id="Curve2D_wf3ix"]
 _data = {
@@ -141,8 +143,7 @@ theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="GameOver/ColorRect/VBox" unique_id=1265983326]
 layout_mode = 2
-text = "YOU BROKE THE BANK!
-"
+text = "BUST!"
 label_settings = SubResource("LabelSettings_lapi1")
 horizontal_alignment = 1
 
@@ -159,6 +160,16 @@ layout_mode = 2
 text = "R - play again    Esc - main menu"
 label_settings = SubResource("LabelSettings_wke2s")
 horizontal_alignment = 1
+
+[node name="AgainButton" type="Button" parent="GameOver/ColorRect/VBox" unique_id=1501292610]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "PLAY AGAIN"
+
+[node name="MenuButton" type="Button" parent="GameOver/ColorRect/VBox" unique_id=70871789]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "MENU"
 
 [node name="Victory" type="CanvasLayer" parent="." unique_id=961951165]
 unique_name_in_owner = true
@@ -211,6 +222,16 @@ text = "R - play again    Esc - main menu"
 label_settings = SubResource("LabelSettings_1dcno")
 horizontal_alignment = 1
 
+[node name="AgainButton" type="Button" parent="Victory/ColorRect/VBox" unique_id=1038307887]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "PLAY AGAIN"
+
+[node name="MenuButton" type="Button" parent="Victory/ColorRect/VBox" unique_id=532506054]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "MENU"
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1871201361]
 
 [node name="ChipsLabel" type="Label" parent="HUD" unique_id=991261680]
@@ -222,6 +243,36 @@ theme_override_colors/font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "CHIPS: 0"
+
+[node name="Joystick" type="Control" parent="HUD" unique_id=183382050]
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -260.0
+offset_right = 260.0
+offset_bottom = -40.0
+grow_vertical = 0
+script = ExtResource("6_wke2s")
+
+[node name="SpinCorner" type="Control" parent="HUD" unique_id=1280612129]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="SpinButton" type="TouchScreenButton" parent="HUD/SpinCorner" unique_id=326641648]
+position = Vector2(-180, -180)
+scale = Vector2(8, 8)
+texture_normal = ExtResource("7_qobcl")
+action = "spin"
 
 [connection signal="health_depleted" from="Player" to="." method="_on_player_health_depleted"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
