@@ -1,4 +1,5 @@
 extends Node2D
+# ta skripta je iz tutoriala, nisem je spreminjal
 
 
 func _ready():

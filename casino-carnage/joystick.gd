@@ -1,46 +1,44 @@
 extends Control
-# VIRTUAL JOYSTICK for phones.
-# Put your thumb inside the circle and drag: it presses the same move actions as WASD,
-# so player.gd doesn't need any changes (Input.get_vector reads both).
+# VIRTUALNI JOYSTICK za telefon
+# tukaj sem si pomagal z AI, ker dotikov na zaslonu še nisem poznal
+# palec daš v krog in vlečeš: pritiska iste akcije kot WASD,
+# zato player.gd ni bilo treba spreminjati (Input.get_vector bere oboje).
 
-@export var radius = 80.0        # how far the knob can move from the middle (pixels)
-var touch_index = -1             # which finger is on the joystick (-1 = none)
-var knob_offset = Vector2.ZERO   # where the knob is, relative to the middle
+@export var radius = 80.0        # kako daleč se gumb lahko premakne od sredine (piksli)
+var touch_index = -1             # kateri prst je na joysticku (-1 = noben)
+var knob_offset = Vector2.ZERO   # kje je gumb glede na sredino
 
 func _ready():
-	# only show it on devices with a touchscreen (phones, tablets)
-	# Show the touch controls on phones/tablets, AND when testing from the editor (F5).
-	# OS.is_debug_build() is true when you run from Godot, false in a normal exported game,
-	# so on a PC the exported game has no joystick - and you never have to switch anything back.
+	# prikaže se samo na napravah z zaslonom na dotik (telefon, tablica)
 	visible = DisplayServer.is_touchscreen_available()
-	get_node("../SpinCorner/SpinButton").visible = visible   # the SPIN button follows the joystick
+	get_node("../SpinCorner/SpinButton").visible = visible   # gumb SPIN se prikaže skupaj z joystickom
 
 func _input(event):
 	if not visible:
 		return
 
-	# a finger touches or leaves the screen
+	# prst se dotakne zaslona ali ga spusti
 	if event is InputEventScreenTouch:
 		if event.pressed and touch_index == -1 and get_global_rect().has_point(event.position):
-			touch_index = event.index        # remember THIS finger
+			touch_index = event.index        # zapomni si TA prst
 			move_knob(event.position)
 		elif not event.pressed and event.index == touch_index:
-			touch_index = -1                 # finger lifted
+			touch_index = -1                 # prst dvignjen
 			knob_offset = Vector2.ZERO
 			set_direction(Vector2.ZERO)
 			queue_redraw()
 
-	# the finger moves while touching
+	# prst se premika po zaslonu
 	elif event is InputEventScreenDrag and event.index == touch_index:
 		move_knob(event.position)
 
 func move_knob(finger_position):
 	var center = global_position + size / 2
-	knob_offset = (finger_position - center).limit_length(radius)   # stay inside the circle
-	set_direction(knob_offset / radius)   # -1 .. 1 in each direction
-	queue_redraw()                        # draw the knob at its new place
+	knob_offset = (finger_position - center).limit_length(radius)   # ostane znotraj kroga
+	set_direction(knob_offset / radius)   # od -1 do 1 v vsako smer
+	queue_redraw()                        # nariši gumb na novem mestu
 
-# turn the direction into the 4 move actions, with strength (a little push = walk slowly)
+# smer spremeni v 4 akcije premikanja z jakostjo (malo potisneš = hodi počasi)
 func set_direction(dir):
 	set_action("move_left", -dir.x)
 	set_action("move_right", dir.x)
@@ -53,7 +51,7 @@ func set_action(action_name, strength):
 	else:
 		Input.action_release(action_name)
 
-# draw the joystick: a see-through circle and a gold knob
+# nariši joystick: prozoren krog in zlat gumb
 func _draw():
 	draw_circle(size / 2, radius, Color(1, 1, 1, 0.15))
 	draw_circle(size / 2 + knob_offset, radius * 0.4, Color(0.96, 0.78, 0.26, 0.7))

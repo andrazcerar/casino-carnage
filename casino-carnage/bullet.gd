@@ -1,4 +1,6 @@
 extends Area2D
+# ta skripta je iz tutoriala: karta leti naravnost in zadene prvega sovražnika
+# spremenil sem samo RANGE
 
 var travelled_distance = 0
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8hqud0ave3b6"
-path="res://.godot/imported/square_ref.png-ad4b2771e34de0b9a0fbda7055a9fe1c.ctex"
+uid="uid://hnosblfiolqu"
+path="res://.godot/imported/Screenshot 2026-12-07 185547.png-fc03e9aed7e4a547c9f31f4466496fce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://characters/happy_boo/square_ref.png"
-dest_files=["res://.godot/imported/square_ref.png-ad4b2771e34de0b9a0fbda7055a9fe1c.ctex"]
+source_file="res://assests/Screenshot 2026-12-07 185547.png"
+dest_files=["res://.godot/imported/Screenshot 2026-12-07 185547.png-fc03e9aed7e4a547c9f31f4466496fce.ctex"]
 
 [params]
 

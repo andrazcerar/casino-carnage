@@ -1,12 +1,16 @@
-[gd_scene format=3 uid="uid://pbmyh1qru7p"]
+[gd_scene format=3 uid="uid://dyqqls2ljikn2"]
 
-[ext_resource type="Script" uid="uid://bj7buyff1tobm" path="res://characters/happy_boo/happy_boo.gd" id="1_kg7lb"]
-[ext_resource type="Texture2D" uid="uid://b2sx1wpfqiqey" path="res://characters/ground_shadow.png" id="2_62bos"]
-[ext_resource type="Texture2D" uid="uid://cwc8u7wcxgh0y" path="res://characters/happy_boo/square_foot.png" id="3_186qq"]
-[ext_resource type="Texture2D" uid="uid://dwk34l7fe1jcx" path="res://characters/happy_boo/square_lower_leg.png" id="4_plnsd"]
-[ext_resource type="Texture2D" uid="uid://c40563b34oni8" path="res://characters/happy_boo/square_upper_leg.png" id="5_q2t1e"]
-[ext_resource type="Texture2D" uid="uid://cq3v737oojobn" path="res://characters/happy_boo/square_body.png" id="6_w3ck4"]
-[ext_resource type="Texture2D" uid="uid://3x8dbps0bxeq" path="res://characters/happy_boo/square_face.png" id="7_h5h8s"]
+[sub_resource type="GDScript" id="GDScript_16ynq"]
+script/source = "extends Node2D
+
+
+func play_idle_animation():
+	%AnimationPlayer.play(\"idle\")
+
+
+func play_walk_animation():
+	%AnimationPlayer.play(\"walk\")
+"
 
 [sub_resource type="Animation" id="Animation_hed62"]
 length = 0.001
@@ -580,8 +584,26 @@ _data = {
 &"walk": SubResource("Animation_74kqe")
 }
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jy3w6"]
+load_path = "res://.godot/imported/ground_shadow.png-b9267d10ca04362d5b540659e4ab0dbd.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fbfi4"]
+load_path = "res://.godot/imported/square_upper_leg.png-e1f848aab7dd8805f40f881c2160a53d.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3skwk"]
+load_path = "res://.godot/imported/square_lower_leg.png-313909793abe38b44566c8e252c075e0.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qiumf"]
+load_path = "res://.godot/imported/square_foot.png-62023e9ce7985c4b370739df29445354.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4r7v6"]
+load_path = "res://.godot/imported/square_body.png-ef1c56c8912cd968d7fd09a95e6ea8f4.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s5pgd"]
+load_path = "res://.godot/imported/square_face.png-e27720ce35d82859f41580927c22ef18.ctex"
+
 [node name="HappyBoo" type="Node2D" unique_id=1091727253]
-script = ExtResource("1_kg7lb")
+script = SubResource("GDScript_16ynq")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1967949679]
 unique_name_in_owner = true
@@ -593,7 +615,7 @@ modulate = Color(0.898039, 0.878431, 0.831373, 1)
 z_index = -1
 z_as_relative = false
 scale = Vector2(0.8, 0.8)
-texture = ExtResource("2_62bos")
+texture = SubResource("CompressedTexture2D_jy3w6")
 metadata/_edit_lock_ = true
 
 [node name="Colorizer" type="Node2D" parent="." unique_id=838863822]
@@ -603,47 +625,47 @@ modulate = Color(1, 0.572549, 0.176471, 1)
 position = Vector2(-10.6303, -27.3998)
 rotation = 0.4009
 scale = Vector2(0.997829, 0.999794)
-texture = ExtResource("5_q2t1e")
+texture = SubResource("CompressedTexture2D_fbfi4")
 offset = Vector2(0, 6)
 
 [node name="SquareLowerLegL" type="Sprite2D" parent="Colorizer/SquareUpperLegL" unique_id=435218781]
 position = Vector2(0, 14)
-texture = ExtResource("4_plnsd")
+texture = SubResource("CompressedTexture2D_3skwk")
 offset = Vector2(0, 6)
 
 [node name="SquareFootL" type="Sprite2D" parent="Colorizer/SquareUpperLegL/SquareLowerLegL" unique_id=456066256]
 position = Vector2(0, 12)
 rotation = -3.40666
 scale = Vector2(1.01116, 1)
-texture = ExtResource("3_186qq")
+texture = SubResource("CompressedTexture2D_qiumf")
 offset = Vector2(-4, 0)
 
 [node name="SquareUpperLegR" type="Sprite2D" parent="Colorizer" unique_id=7165740]
 position = Vector2(9.20459, -29.9444)
 rotation = -0.213676
 scale = Vector2(0.999794, 0.999794)
-texture = ExtResource("5_q2t1e")
+texture = SubResource("CompressedTexture2D_fbfi4")
 offset = Vector2(0, 6)
 
 [node name="SquareLowerLegR" type="Sprite2D" parent="Colorizer/SquareUpperLegR" unique_id=954989588]
 position = Vector2(-4.76837e-07, 14)
-texture = ExtResource("4_plnsd")
+texture = SubResource("CompressedTexture2D_3skwk")
 offset = Vector2(0, 6)
 
 [node name="SquareFootR" type="Sprite2D" parent="Colorizer/SquareUpperLegR/SquareLowerLegR" unique_id=223383475]
 position = Vector2(0, 12)
 rotation = -2.92296
-texture = ExtResource("3_186qq")
+texture = SubResource("CompressedTexture2D_qiumf")
 offset = Vector2(-4, 0)
 
 [node name="SquareBody" type="Sprite2D" parent="Colorizer" unique_id=1884494351]
 position = Vector2(-1.73067, -36.6061)
 rotation = -0.0250386
 scale = Vector2(0.9842, 0.990263)
-texture = ExtResource("6_w3ck4")
+texture = SubResource("CompressedTexture2D_4r7v6")
 offset = Vector2(0, -23)
 
 [node name="SquareFace" type="Sprite2D" parent="Colorizer/SquareBody" unique_id=77692769]
 position = Vector2(0, -17)
-texture = ExtResource("7_h5h8s")
+texture = SubResource("CompressedTexture2D_s5pgd")
 metadata/_edit_lock_ = true

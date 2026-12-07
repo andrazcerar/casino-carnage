@@ -1,4 +1,5 @@
 extends Node2D
+# ta skripta je iz tutoriala, nisem je spreminjal
 
 @onready var sprite = %Sprite
 

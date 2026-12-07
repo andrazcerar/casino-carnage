@@ -1,4 +1,6 @@
 extends Area2D
+# ta skripta je iz tutoriala: orožje meri v sovražnika v dosegu in strelja, ko se izteče Timer
+# sam sem dodal samo zvok strela
 
 func _physics_process(delta):
 	var enemies_in_range = get_overlapping_bodies()
@@ -12,7 +14,7 @@ func shoot():
 	new_bullet.global_position = %ShootingPoint.global_position
 	new_bullet.global_rotation = %ShootingPoint.global_rotation
 	%ShootingPoint.add_child(new_bullet)
-	Sfx.play("shoot", -12)   # NEW: quiet, it plays very often
+	Sfx.play("shoot", -12)   # tiho, ker se predvaja zelo pogosto
 
 
 func _on_timer_timeout() -> void:
