@@ -12,7 +12,7 @@ func _ready():
 	# Show the touch controls on phones/tablets, AND when testing from the editor (F5).
 	# OS.is_debug_build() is true when you run from Godot, false in a normal exported game,
 	# so on a PC the exported game has no joystick - and you never have to switch anything back.
-	visible = DisplayServer.is_touchscreen_available() or OS.is_debug_build()
+	visible = DisplayServer.is_touchscreen_available()
 	get_node("../SpinCorner/SpinButton").visible = visible   # the SPIN button follows the joystick
 
 func _input(event):
