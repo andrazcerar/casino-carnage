@@ -12,7 +12,7 @@ func shoot():
 	new_bullet.global_position = %ShootingPoint.global_position
 	new_bullet.global_rotation = %ShootingPoint.global_rotation
 	%ShootingPoint.add_child(new_bullet)
-	
+	Sfx.play("shoot", -12)   # NEW: quiet, it plays very often
 
 
 func _on_timer_timeout() -> void:

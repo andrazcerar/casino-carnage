@@ -79,6 +79,13 @@ outline_color = Color(0, 0, 0, 1)
 font_size = 32
 font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_t2dwb"]
+font_size = 48
+font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bhnsc"]
+font_size = 20
+
 [node name="MainMenu" type="Control" unique_id=1937905867]
 layout_mode = 3
 anchors_preset = 15
@@ -164,7 +171,14 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "PLAY"
 
-[node name="Button2" type="Button" parent="Buttons" unique_id=1144823665]
+[node name="CreditsButton" type="Button" parent="Buttons" unique_id=1144823665]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "CREDITS
+"
+
+[node name="Button2" type="Button" parent="Buttons" unique_id=979716208]
 custom_minimum_size = Vector2(250, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -185,3 +199,53 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "WASD - move    F - spin the slots"
 label_settings = SubResource("LabelSettings_oxha2")
+
+[node name="CreditsPanel" type="ColorRect" parent="." unique_id=1879234888]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.90000004)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditsPanel" unique_id=2119199110]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="CREDITS" type="Label" parent="CreditsPanel/VBoxContainer" unique_id=1639516167]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_t2dwb")
+horizontal_alignment = 1
+
+[node name="CreditsText" type="Label" parent="CreditsPanel/VBoxContainer" unique_id=74242707]
+layout_mode = 2
+text = "Game: Andraž Cerar
+Made with Godot Engine (MIT license)
+Based on the GDQuest tutorial \"Your First 2D Game From Zero in Godot 4\"
+Smoke effect: GDQuest (CC BY-NC-SA 4.0)
+Casino tileset: Jephed, Game Between The Lines (gamebetweenthelines.com)
+Character, enemy and slot symbol pixel art: made with Claude (Anthropic AI)
+Music: \"Second Dealing\" by T-STUDIO (みんなの創作支援サイトTスタ)
+Sound effects: Andraž Cerar (made with jsfxr)"
+label_settings = SubResource("LabelSettings_bhnsc")
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="CreditsPanel/VBoxContainer" unique_id=2094935604]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "BACK
+"

@@ -12,7 +12,41 @@ _data = {
 }
 point_count = 5
 
+[sub_resource type="LabelSettings" id="LabelSettings_lapi1"]
+font_size = 64
+font_color = Color(0.84705883, 0.19607843, 0.23529412, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0qlm8"]
+font_size = 28
+font_color = Color(0.84705883, 0.19607843, 0.23529412, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wke2s"]
+font_size = 20
+font_color = Color(0.84705883, 0.19607843, 0.23529412, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_t2dwb"]
+font_size = 64
+font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qobcl"]
+font_size = 28
+font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1dcno"]
+font_size = 28
+font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Game" type="Node2D" unique_id=1765535775]
 y_sort_enabled = true
@@ -36,22 +70,22 @@ tile_map_data = PackedByteArray("AAAJAPr/AAASAAkAAAAJAPv/AAASAAoAAAAJAPz/AAASAAs
 tile_set = ExtResource("2_0qlm8")
 
 [node name="StaticBody2D" parent="." unique_id=1661611258 instance=ExtResource("2_v7e3r")]
-position = Vector2(208, 478)
+position = Vector2(274, 254)
 
 [node name="StaticBody2D2" parent="." unique_id=864943624 instance=ExtResource("2_v7e3r")]
-position = Vector2(278, 209)
+position = Vector2(1225, 262)
 
 [node name="StaticBody2D4" parent="." unique_id=1819264258 instance=ExtResource("2_v7e3r")]
-position = Vector2(832, 464)
+position = Vector2(170, 254)
 
 [node name="StaticBody2D3" parent="." unique_id=689797962 instance=ExtResource("2_v7e3r")]
-position = Vector2(768, 512)
+position = Vector2(60, 253)
 
 [node name="StaticBody2D5" parent="." unique_id=364387417 instance=ExtResource("2_v7e3r")]
-position = Vector2(863, 529)
+position = Vector2(1111, 265)
 
 [node name="Player" parent="." unique_id=658066538 instance=ExtResource("1_ydjsm")]
-position = Vector2(533, 432)
+position = Vector2(484, 446)
 
 [node name="Path2D" type="Path2D" parent="Player" unique_id=1660634842]
 position = Vector2(-531, -432)
@@ -64,13 +98,13 @@ rotation = -3.124677
 progress = 1579.8691
 
 [node name="StaticBody2D6" parent="." unique_id=565329554 instance=ExtResource("2_v7e3r")]
-position = Vector2(808, 249)
+position = Vector2(927, 264)
 
 [node name="StaticBody2D7" parent="." unique_id=1966797189 instance=ExtResource("2_v7e3r")]
-position = Vector2(847, 288)
+position = Vector2(1018, 262)
 
 [node name="StaticBody2D8" parent="." unique_id=1149461229 instance=ExtResource("2_v7e3r")]
-position = Vector2(773, 317)
+position = Vector2(833, 262)
 
 [node name="Timer" type="Timer" parent="." unique_id=1264860322]
 autostart = true
@@ -88,45 +122,43 @@ anchor_bottom = 1.0
 offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6039216)
+color = Color(0, 0, 0, 0.8)
 
-[node name="Label" type="Label" parent="GameOver/ColorRect" unique_id=1265983326]
+[node name="VBox" type="VBoxContainer" parent="GameOver/ColorRect" unique_id=2140217395]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -161.0
-offset_top = -78.5
-offset_right = 161.0
-offset_bottom = 78.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "YOU BROKE THE BANK!
-R - play again    Esc - main menu"
-label_settings = SubResource("LabelSettings_t2dwb")
+theme_override_constants/separation = 20
 
-[node name="Label2" type="Label" parent="GameOver/ColorRect" unique_id=141414824]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -1000.0
-offset_top = -477.0
-offset_right = 1000.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="Title" type="Label" parent="GameOver/ColorRect/VBox" unique_id=1265983326]
+layout_mode = 2
+text = "YOU BROKE THE BANK!
+"
+label_settings = SubResource("LabelSettings_lapi1")
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="GameOver/ColorRect/VBox" unique_id=141414824]
+layout_mode = 2
 theme_override_font_sizes/font_size = 5
-text = "  			Credits:
-Made with Godot Engine
-Smoke effect and shadows: GDQuest (CC BY-NC-SA 4.0)
-Pixel art: made with ChatGPT"
-label_settings = SubResource("LabelSettings_t2dwb")
+text = "Chips: 0 / 200"
+label_settings = SubResource("LabelSettings_0qlm8")
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="Hint" type="Label" parent="GameOver/ColorRect/VBox" unique_id=1813366756]
+layout_mode = 2
+text = "R - play again    Esc - main menu"
+label_settings = SubResource("LabelSettings_wke2s")
+horizontal_alignment = 1
 
 [node name="Victory" type="CanvasLayer" parent="." unique_id=961951165]
 unique_name_in_owner = true
@@ -134,51 +166,50 @@ process_mode = 3
 visible = false
 script = ExtResource("4_0qlm8")
 
-[node name="ColorRect" type="ColorRect" parent="Victory" unique_id=1840588235]
+[node name="ColorRect" type="ColorRect" parent="Victory" unique_id=1096759836]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6039216)
+color = Color(0, 0, 0, 0.8)
 
-[node name="Label" type="Label" parent="Victory/ColorRect" unique_id=1450295381]
+[node name="VBox" type="VBoxContainer" parent="Victory/ColorRect" unique_id=572724215]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -161.0
-offset_top = -78.5
-offset_right = 161.0
-offset_bottom = 78.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "VICTORY! YOU WON THE HOUSE!!"
-label_settings = SubResource("LabelSettings_t2dwb")
+theme_override_constants/separation = 20
 
-[node name="Label2" type="Label" parent="Victory/ColorRect" unique_id=1262114484]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -1000.0
-offset_top = -477.0
-offset_right = 1000.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 5
-text = "  			Credits:
-Made with Godot Engine
-Smoke effect and shadows: GDQuest (CC BY-NC-SA 4.0)
-Pixel art: made with ChatGPT"
+[node name="Title" type="Label" parent="Victory/ColorRect/VBox" unique_id=1632289237]
+layout_mode = 2
+text = "YOU BROKE THE BANK!
+"
 label_settings = SubResource("LabelSettings_t2dwb")
 horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Victory/ColorRect/VBox" unique_id=1113405679]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+text = "Chips: 0 / 200"
+label_settings = SubResource("LabelSettings_qobcl")
+horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="Hint" type="Label" parent="Victory/ColorRect/VBox" unique_id=402178653]
+layout_mode = 2
+text = "R - play again    Esc - main menu"
+label_settings = SubResource("LabelSettings_1dcno")
+horizontal_alignment = 1
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1871201361]
 

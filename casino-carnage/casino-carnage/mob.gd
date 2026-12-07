@@ -30,6 +30,7 @@ func _on_animation_finished():
 func take_damage():
 	health -= 1
 	%EnemySprite.play("hurt")
+	Sfx.play("hit", -8)   # NEW
 
 	if health <= 0:
 		die()
@@ -42,7 +43,7 @@ func die():
 	# NEW: already dying? then don't do it again (no double coins)
 	if is_queued_for_deletion():
 		return
-
+	Sfx.play("enemy_die", -6)   # NEW
 	# 1. Drop the coin
 	if coin_scene:
 		var coin = coin_scene.instantiate()

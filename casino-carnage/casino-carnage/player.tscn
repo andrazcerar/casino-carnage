@@ -9,21 +9,31 @@
 size = Vector2(35, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sweqy"]
-size = Vector2(41, 58)
+size = Vector2(36, 59)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2va7"]
 bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2dwb"]
-bg_color = Color(0.32156864, 0.69803923, 0.2901961, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+bg_color = Color(0.84705883, 0.19607843, 0.23529412, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
 atlas = ExtResource("4_sweqy")
@@ -80,13 +90,42 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqtel"]
+bg_color = Color(0.101960786, 0.039215688, 0.0627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sweqy"]
+bg_color = Color(0.9607843, 0.78431374, 0.08627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_0qlm8"]
+font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=658066538 groups=["player"]]
 collision_layer = 4
 collision_mask = 25
 script = ExtResource("1_onrkg")
 
 [node name="Gun" parent="." unique_id=213823291 instance=ExtResource("3_i3pqv")]
-position = Vector2(59, 4)
+position = Vector2(75, 3)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038026303]
 position = Vector2(-0.5, 3)
@@ -100,7 +139,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=791114317]
-position = Vector2(-0.49999893, 3.0000002)
+position = Vector2(8.940697e-08, 2.5000002)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_sweqy")
 debug_color = Color(0.7644413, 0, 0.21681225, 0.41960785)
@@ -125,16 +164,20 @@ autoplay = "idle"
 frame_progress = 0.49464324
 
 [node name="SpinMeter" type="ProgressBar" parent="." unique_id=526813023]
-offset_left = -56.0
-offset_top = -80.0
-offset_right = 56.0
-offset_bottom = -53.0
+offset_left = -40.0
+offset_top = -59.0
+offset_right = 40.0
+offset_bottom = -51.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hqtel")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sweqy")
 max_value = 10.0
+show_percentage = false
 
 [node name="SpinReadyLabel" type="Label" parent="." unique_id=1211933701]
-offset_left = -45.0
-offset_top = -111.0
-offset_right = 48.0
-offset_bottom = -88.0
+offset_left = -46.0
+offset_top = -93.0
+offset_right = 47.0
+offset_bottom = -70.0
 theme_override_colors/font_color = Color(0.15686275, 1, 1, 1)
 text = "SPIN READY"
+label_settings = SubResource("LabelSettings_0qlm8")
